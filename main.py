@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 import joblib
 import numpy as np
 
@@ -8,7 +9,7 @@ model = joblib.load("model.pkl")
 
 @app.get("/")
 def home():
-    return {"message": "ML Model API is running 🚀"}
+    return FileResponse("index.html")  # 👈 show UI
 
 @app.post("/predict")
 def predict(age: int, salary: int):
